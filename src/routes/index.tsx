@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDownRight,
@@ -157,6 +157,14 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+const heroWords = ["Ideas", "Products", "Experiences", "Futures"];
+const heroStats = [
+  { value: "120+", label: "Projects shipped" },
+  { value: "08+", label: "Years of craft" },
+  { value: "18", label: "Industries served" },
+  { value: "100%", label: "Built to order" },
+];
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -189,6 +197,16 @@ function Index() {
   const [serviceRequired, setServiceRequired] = useState("");
   const [notice, setNotice] = useState("");
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
+  const [heroWordIndex, setHeroWordIndex] = useState(0);
+  const [heroPointer, setHeroPointer] = useState({ x: 0, y: 0 });
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setHeroWordIndex((index) => (index + 1) % heroWords.length);
+    }, 2600);
+    return () => window.clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.add("motion-ready");
@@ -357,24 +375,73 @@ function Index() {
       </header>
 
       <main>
-        <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
-          <div className="hero-copy reveal">
-            <div className="eyebrow eyebrow-pill">
+        <section
+          className="hero"
+          id="home"
+          aria-labelledby="hero-title"
+          ref={heroRef}
+          onPointerMove={(event) => {
+            const bounds = heroRef.current?.getBoundingClientRect();
+            if (!bounds) return;
+            setHeroPointer({
+              x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
+              y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 2,
+            });
+          }}
+          onPointerLeave={() => setHeroPointer({ x: 0, y: 0 })}
+          style={
+            {
+              "--hero-x": heroPointer.x,
+              "--hero-y": heroPointer.y,
+            } as CSSProperties
+          }
+        >
+          <div className="hero-bg" aria-hidden="true">
+            <div className="hero-aurora hero-aurora-one" />
+            <div className="hero-aurora hero-aurora-two" />
+            <div className="hero-aurora hero-aurora-three" />
+            <div className="hero-grid" />
+            <div className="hero-halo" />
+            <div className="hero-ring hero-ring-one" />
+            <div className="hero-ring hero-ring-two" />
+            <div className="hero-ring hero-ring-three" />
+            <span className="hero-orb hero-orb-one" />
+            <span className="hero-orb hero-orb-two" />
+            <span className="hero-orb hero-orb-three" />
+            <span className="hero-orb hero-orb-four" />
+            <span className="hero-spark hero-spark-one" />
+            <span className="hero-spark hero-spark-two" />
+            <span className="hero-spark hero-spark-three" />
+            <span className="hero-spark hero-spark-four" />
+            <span className="hero-spark hero-spark-five" />
+            <span className="hero-spark hero-spark-six" />
+          </div>
+
+          <div className="hero-center section-wrap">
+            <div className="hero-badge reveal">
               <span className="status-dot" />
               CREATIVE TECHNOLOGY STUDIO
             </div>
-            <h1 id="hero-title">
+
+            <h1 id="hero-title" className="hero-title reveal">
               Think Big.
               <br />
               Build Smart.
               <br />
-              <span>Grow Together.</span>
+              <span className="hero-rotator" aria-live="polite">
+                <span className="hero-rotator-word" key={heroWords[heroWordIndex]}>
+                  {heroWords[heroWordIndex]}
+                </span>
+              </span>
+              <span className="hero-dot">.</span>
             </h1>
-            <p className="hero-description">
-              We build innovative digital experiences through technology, creativity and intelligent
-              solutions that help businesses move forward.
+
+            <p className="hero-description reveal">
+              We craft bold digital products, intelligent systems and unforgettable experiences that
+              turn ambitious ideas into real growth.
             </p>
-            <div className="hero-actions">
+
+            <div className="hero-actions reveal">
               <a className="button button-primary" href="#contact">
                 Start a Project <ArrowRight aria-hidden="true" size={17} />
               </a>
@@ -382,41 +449,21 @@ function Index() {
                 Explore Our Work <ArrowDownRight aria-hidden="true" size={17} />
               </a>
             </div>
-            <div className="hero-footnote">
-              <span className="footnote-line" />
-              <span>Ideas, thoughtfully engineered.</span>
+
+            <div className="hero-stats reveal">
+              {heroStats.map((stat) => (
+                <div className="hero-stat" key={stat.label}>
+                  <span className="hero-stat-value">{stat.value}</span>
+                  <span className="hero-stat-label">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div
-            className="hero-art reveal"
-            aria-label="Emerald glass X sculpture with floating geometric forms"
-            role="img"
-          >
-            <div className="hero-art-halo" />
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-            <div className="hero-globe">
-              <div className="globe-glint" />
-              <div className="sculpture-x" aria-hidden="true">
-                <span className="glass-beam glass-beam-one" />
-                <span className="glass-beam glass-beam-two" />
-                <span className="glass-core" />
-              </div>
-            </div>
-            <span className="float-sphere sphere-one" />
-            <span className="float-sphere sphere-two" />
-            <span className="float-sphere sphere-three" />
-            <span className="glass-cube cube-one" />
-            <span className="glass-cube cube-two" />
-            <span className="hero-annotation annotation-one">CREATIVE / TECH</span>
-            <span className="hero-annotation annotation-two">OX · 01</span>
-            <div className="hero-platform" />
-            <div className="hero-art-caption">
-              <span>FORM MEETS FUNCTION</span>
-              <span>01 — 06</span>
-            </div>
-          </div>
+          <a className="hero-scroll" href="#services" aria-label="Scroll to explore">
+            <span className="hero-scroll-line" />
+            <span>SCROLL TO EXPLORE</span>
+          </a>
         </section>
 
         <section className="capabilities" aria-label="Our capabilities">
