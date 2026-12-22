@@ -533,14 +533,14 @@ textarea:focus-visible {
 @keyframes hero-particle-float {
   0%,
   100% {
-    opacity: 0.35;
-    scale: 0.85;
+    opacity: 0.6;
+    scale: 0.9;
     translate: 0 0;
   }
   50% {
     opacity: 1;
-    scale: 1.2;
-    translate: 5px -11px;
+    scale: 1.25;
+    translate: 6px -12px;
   }
 }
 
@@ -2757,12 +2757,12 @@ textarea:focus-visible {
 
   .brand-lockup {
     justify-self: start;
-    margin-left: -4px;
+    margin-left: 0;
   }
 
   .brand-mark {
-    width: 68px;
-    height: 23px;
+    width: 72px;
+    height: 24px;
   }
 
   .topbar-cta {
@@ -2813,50 +2813,52 @@ textarea:focus-visible {
 
   .site-bg {
     background:
-      radial-gradient(ellipse 92% 48% at 50% 34%, color-mix(in oklab, var(--mint) 76%, white), transparent 74%),
-      radial-gradient(ellipse 60% 42% at 4% 16%, color-mix(in oklab, var(--teal) 30%, transparent), transparent 72%),
-      radial-gradient(ellipse 68% 44% at 96% 84%, color-mix(in oklab, var(--emerald) 22%, transparent), transparent 72%),
-      var(--background);
+      radial-gradient(ellipse 78% 36% at 50% 30%, color-mix(in oklab, #c9fff1 62%, transparent) 0%, transparent 76%),
+      radial-gradient(ellipse 66% 34% at 2% 12%, color-mix(in oklab, #d6faff 62%, transparent) 0%, transparent 74%),
+      radial-gradient(ellipse 72% 40% at 98% 78%, color-mix(in oklab, #00a88f 16%, transparent) 0%, transparent 74%),
+      radial-gradient(ellipse 70% 26% at 50% 84%, color-mix(in oklab, #00a88f 10%, transparent) 0%, transparent 74%),
+      #f4fffc;
   }
 
   .hero-aurora {
-    filter: blur(40px);
+    filter: blur(46px);
   }
 
   .hero-aurora-one {
-    top: -4%;
-    left: -20%;
-    width: 92vw;
-    height: 92vw;
+    top: 2%;
+    left: -22%;
+    width: 108vw;
+    height: 108vw;
     background: radial-gradient(
       circle,
-      color-mix(in oklab, var(--teal) 42%, transparent),
-      transparent 70%
+      color-mix(in oklab, var(--teal) 50%, transparent),
+      transparent 72%
     );
+    opacity: 1;
   }
 
   .hero-aurora-two {
-    right: -18%;
-    bottom: -8%;
-    width: 88vw;
-    height: 88vw;
-    background: radial-gradient(
-      circle,
-      color-mix(in oklab, var(--emerald) 34%, transparent),
-      transparent 70%
-    );
-  }
-
-  .hero-aurora-three {
-    top: 18%;
-    left: 50%;
-    margin-left: -52vw;
+    right: -26%;
+    bottom: -6%;
     width: 104vw;
     height: 104vw;
     background: radial-gradient(
       circle,
-      color-mix(in oklab, var(--mint) 92%, transparent),
-      transparent 70%
+      color-mix(in oklab, var(--emerald) 42%, transparent),
+      transparent 72%
+    );
+  }
+
+  .hero-aurora-three {
+    top: 16%;
+    left: 50%;
+    margin-left: -60vw;
+    width: 120vw;
+    height: 120vw;
+    background: radial-gradient(
+      circle,
+      color-mix(in oklab, #9effe8 55%, transparent),
+      transparent 72%
     );
   }
 
@@ -2864,8 +2866,8 @@ textarea:focus-visible {
     width: min(720px, 96vw);
     background: radial-gradient(
       circle,
-      color-mix(in oklab, white 38%, transparent) 0 14%,
-      color-mix(in oklab, var(--mint) 64%, transparent) 44%,
+      color-mix(in oklab, #c9fff1 48%, transparent) 0 20%,
+      color-mix(in oklab, #d6faff 32%, transparent) 46%,
       transparent 72%
     );
   }
@@ -2877,17 +2879,18 @@ textarea:focus-visible {
 
   .hero-ring-one {
     width: min(112vw, 460px);
-    border-color: color-mix(in oklab, var(--emerald) 30%, white);
+    border-color: color-mix(in oklab, var(--emerald) 46%, white);
   }
 
   .hero-ring-two {
     width: min(90vw, 370px);
-    border-color: color-mix(in oklab, var(--teal) 40%, white);
+    border-color: color-mix(in oklab, var(--emerald) 54%, white);
   }
 
   .hero-ring-three {
     width: min(66vw, 270px);
-    border-color: color-mix(in oklab, var(--emerald) 32%, white);
+    border-color: color-mix(in oklab, var(--teal) 62%, white);
+    box-shadow: 0 0 55px color-mix(in oklab, var(--teal) 28%, transparent);
   }
 
   .hero-orb-one {
@@ -2947,6 +2950,12 @@ textarea:focus-visible {
     pointer-events: none;
   }
 
+  .hero-spark {
+    animation-name: hero-particle-float;
+    background: color-mix(in oklab, var(--emerald) 82%, white);
+    box-shadow: 0 0 14px color-mix(in oklab, var(--teal) 85%, transparent);
+  }
+
   .hero-spark-one {
     top: 8%;
     left: 26%;
@@ -2987,7 +2996,8 @@ textarea:focus-visible {
     left: 12%;
     width: 4px;
     height: 4px;
-    background: var(--teal);
+    background: color-mix(in oklab, var(--emerald) 88%, white);
+    box-shadow: 0 0 12px color-mix(in oklab, var(--teal) 90%, transparent);
     animation-duration: 5.2s;
     animation-delay: -0.6s;
   }
@@ -2998,7 +3008,7 @@ textarea:focus-visible {
     width: 6px;
     height: 6px;
     background: var(--emerald);
-    box-shadow: 0 0 14px color-mix(in oklab, var(--teal) 85%, transparent);
+    box-shadow: 0 0 16px color-mix(in oklab, var(--teal) 90%, transparent);
     animation-duration: 6.8s;
     animation-delay: -2.1s;
   }
@@ -3008,7 +3018,7 @@ textarea:focus-visible {
     left: 6%;
     width: 3px;
     height: 3px;
-    background: color-mix(in oklab, var(--mint) 55%, var(--teal));
+    background: color-mix(in oklab, var(--emerald) 80%, var(--teal));
     animation-duration: 4.6s;
     animation-delay: -1.2s;
   }
@@ -3016,11 +3026,10 @@ textarea:focus-visible {
   .hero-spark-m-four {
     top: 28%;
     right: 14%;
-    width: 8px;
-    height: 8px;
-    background: color-mix(in oklab, var(--teal) 78%, white);
-    opacity: 0.65;
-    box-shadow: 0 0 18px color-mix(in oklab, var(--teal) 70%, transparent);
+    width: 9px;
+    height: 9px;
+    background: color-mix(in oklab, var(--teal) 82%, var(--emerald));
+    box-shadow: 0 0 20px color-mix(in oklab, var(--teal) 85%, transparent);
     animation-duration: 7.4s;
     animation-delay: -3.4s;
   }
@@ -3038,9 +3047,9 @@ textarea:focus-visible {
   .hero-spark-m-six {
     top: 48%;
     right: 9%;
-    width: 2px;
-    height: 2px;
-    background: color-mix(in oklab, var(--teal) 80%, white);
+    width: 3px;
+    height: 3px;
+    background: color-mix(in oklab, var(--emerald) 85%, white);
     animation-duration: 4.9s;
     animation-delay: -2.7s;
   }
@@ -3048,11 +3057,10 @@ textarea:focus-visible {
   .hero-spark-m-seven {
     top: 56%;
     left: 4%;
-    width: 7px;
-    height: 7px;
-    background: color-mix(in oklab, var(--teal) 70%, white);
-    opacity: 0.7;
-    box-shadow: 0 0 15px color-mix(in oklab, var(--teal) 65%, transparent);
+    width: 8px;
+    height: 8px;
+    background: color-mix(in oklab, var(--emerald) 78%, var(--teal));
+    box-shadow: 0 0 18px color-mix(in oklab, var(--teal) 80%, transparent);
     animation-duration: 8.2s;
     animation-delay: -4.1s;
   }
@@ -3072,8 +3080,8 @@ textarea:focus-visible {
     left: 22%;
     width: 5px;
     height: 5px;
-    background: color-mix(in oklab, var(--teal) 65%, var(--mint));
-    box-shadow: 0 0 12px color-mix(in oklab, var(--teal) 60%, transparent);
+    background: color-mix(in oklab, var(--emerald) 75%, var(--teal));
+    box-shadow: 0 0 14px color-mix(in oklab, var(--teal) 75%, transparent);
     animation-duration: 6.6s;
     animation-delay: -3.2s;
   }
@@ -3083,7 +3091,7 @@ textarea:focus-visible {
     right: 6%;
     width: 4px;
     height: 4px;
-    background: var(--teal);
+    background: var(--emerald);
     animation-duration: 5.1s;
     animation-delay: -0.4s;
   }
@@ -3093,9 +3101,8 @@ textarea:focus-visible {
     left: 9%;
     width: 6px;
     height: 6px;
-    background: color-mix(in oklab, var(--emerald) 80%, white);
-    opacity: 0.75;
-    box-shadow: 0 0 14px color-mix(in oklab, var(--teal) 70%, transparent);
+    background: var(--emerald);
+    box-shadow: 0 0 16px color-mix(in oklab, var(--teal) 80%, transparent);
     animation-duration: 7.8s;
     animation-delay: -2.5s;
   }
@@ -3103,9 +3110,9 @@ textarea:focus-visible {
   .hero-spark-m-twelve {
     bottom: 6%;
     right: 28%;
-    width: 2px;
-    height: 2px;
-    background: var(--teal);
+    width: 3px;
+    height: 3px;
+    background: color-mix(in oklab, var(--emerald) 85%, white);
     animation-duration: 4.4s;
     animation-delay: -1.9s;
   }
@@ -3257,10 +3264,6 @@ textarea:focus-visible {
 }
 
 @media (max-width: 560px) {
-  html {
-    background: var(--background);
-  }
-
   body {
     background: var(--background);
   }
@@ -3311,11 +3314,11 @@ textarea:focus-visible {
   .brand-lockup {
     justify-self: start;
     gap: 0;
-    margin-left: -4px;
+    margin-left: 0;
   }
 
   .brand-mark {
-    width: clamp(58px, 19vw, 76px);
+    width: clamp(64px, 21vw, 82px);
     height: auto;
     object-fit: contain;
     mix-blend-mode: normal;
@@ -3772,7 +3775,7 @@ textarea:focus-visible {
 
 @media (max-width: 365px) {
   .brand-mark {
-    width: clamp(58px, 19vw, 72px);
+    width: clamp(64px, 21vw, 78px);
   }
 
   .topbar-cta {
