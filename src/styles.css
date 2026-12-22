@@ -2480,8 +2480,8 @@ textarea:focus-visible {
   }
 
   .brand-lockup {
-    order: 2;
-    justify-self: end;
+    justify-self: start;
+    margin-left: -4px;
   }
 
   .brand-mark {
@@ -2494,9 +2494,7 @@ textarea:focus-visible {
   }
 
   .menu-toggle {
-    order: 1;
     display: flex;
-    justify-self: start;
     width: 36px;
     height: 36px;
   }
@@ -2770,9 +2768,9 @@ textarea:focus-visible {
   }
 
   .brand-lockup {
-    order: 2;
-    justify-self: end;
+    justify-self: start;
     gap: 0;
+    margin-left: -4px;
   }
 
   .brand-mark {
@@ -2787,8 +2785,6 @@ textarea:focus-visible {
   }
 
   .menu-toggle {
-    order: 1;
-    justify-self: start;
     width: 38px;
     height: 38px;
     border-radius: 12px;
