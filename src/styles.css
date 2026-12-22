@@ -149,17 +149,17 @@ textarea:focus-visible {
   z-index: 20;
   width: min(1392px, calc(100% - 64px));
   margin: 14px auto 0;
-  border: 1px solid color-mix(in oklab, var(--line) 75%, white);
-  border-radius: 24px;
-  background: color-mix(in oklab, white 77%, transparent);
-  box-shadow: 0 12px 40px -28px color-mix(in oklab, var(--navy) 37%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 45%, white);
+  border-radius: 999px;
+  background: color-mix(in oklab, white 42%, transparent);
+  box-shadow: 0 12px 40px -28px color-mix(in oklab, var(--navy) 30%, transparent);
   backdrop-filter: blur(18px);
 }
 
 .topbar.is-scrolled {
-  border-color: color-mix(in oklab, var(--line) 58%, white);
-  background: color-mix(in oklab, white 84%, transparent);
-  box-shadow: 0 16px 44px -24px color-mix(in oklab, var(--navy) 42%, transparent);
+  border-color: color-mix(in oklab, var(--line) 50%, white);
+  background: color-mix(in oklab, white 58%, transparent);
+  box-shadow: 0 16px 44px -24px color-mix(in oklab, var(--navy) 34%, transparent);
 }
 
 .topbar-inner {
@@ -2460,24 +2460,23 @@ textarea:focus-visible {
     top: 9px;
     width: calc(100% - 24px);
     margin-top: 9px;
-    border-radius: 24px;
+    border-radius: 999px;
+    background: color-mix(in oklab, white 30%, transparent);
   }
 
   .topbar-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    min-height: 60px;
-    padding: 4px 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 52px;
+    padding: 4px 12px;
   }
 
   .brand-mark {
-    width: 132px;
-    height: 43px;
+    width: 110px;
+    height: 36px;
   }
 
   .topbar-cta {
-    min-height: 35px;
-    padding-inline: 11px;
-    font-size: 9px;
+    display: none;
   }
 
   .menu-toggle {
@@ -2726,15 +2725,15 @@ textarea:focus-visible {
 
   .topbar {
     z-index: 40;
-    border-color: color-mix(in oklab, white 50%, var(--line));
-    background: color-mix(in oklab, white 73%, transparent);
-    box-shadow: 0 12px 34px -25px color-mix(in oklab, var(--navy) 44%, transparent);
+    border-color: color-mix(in oklab, white 42%, var(--line));
+    background: color-mix(in oklab, white 26%, transparent);
+    box-shadow: 0 12px 34px -25px color-mix(in oklab, var(--navy) 32%, transparent);
     backdrop-filter: blur(18px) saturate(1.12);
     -webkit-backdrop-filter: blur(18px) saturate(1.12);
   }
 
   .topbar.is-scrolled {
-    background: color-mix(in oklab, white 70%, transparent);
+    background: color-mix(in oklab, white 42%, transparent);
   }
 
   .section-wrap,
@@ -2744,14 +2743,14 @@ textarea:focus-visible {
 
   .topbar {
     width: calc(100% - 18px);
-    border-radius: 24px;
+    border-radius: 999px;
   }
 
   .topbar-inner {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px;
-    min-height: 56px;
-    padding: 3px 8px;
+    min-height: 50px;
+    padding: 4px 8px 4px 10px;
   }
 
   .brand-lockup {
@@ -2759,17 +2758,14 @@ textarea:focus-visible {
   }
 
   .brand-mark {
-    width: clamp(112px, 36vw, 144px);
+    width: clamp(96px, 30vw, 120px);
     height: auto;
     object-fit: contain;
     mix-blend-mode: normal;
   }
 
   .topbar-cta {
-    min-height: 33px;
-    gap: 3px;
-    padding-inline: 7px;
-    font-size: 9px;
+    display: none;
   }
 
   .menu-toggle {
