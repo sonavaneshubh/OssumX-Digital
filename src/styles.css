@@ -306,9 +306,9 @@ textarea:focus-visible {
 .hero {
   position: relative;
   display: grid;
-  min-height: min(860px, calc(100svh - 24px));
+  min-height: calc(100svh - 92px);
   place-items: center;
-  padding: 88px 0 104px;
+  padding: 64px 0 84px;
 }
 
 .hero-aurora {
@@ -2670,8 +2670,8 @@ textarea:focus-visible {
   }
 
   .hero {
-    min-height: min(760px, calc(100svh - 18px));
-    padding: 76px 0 92px;
+    min-height: calc(100svh - 92px);
+    padding: 62px 0 88px;
   }
 
   .service-card {
@@ -2791,8 +2791,8 @@ textarea:focus-visible {
   }
 
   .hero {
-    min-height: min(700px, calc(100svh - 18px));
-    padding: 74px 0 96px;
+    min-height: calc(100svh - 63px);
+    padding: 58px 0 84px;
   }
 
   .hero-title {
@@ -3041,8 +3041,8 @@ textarea:focus-visible {
   }
 
   .hero {
-    min-height: min(680px, calc(100svh - 18px));
-    padding: 66px 0 88px;
+    min-height: calc(100svh - 61px);
+    padding: 54px 0 80px;
   }
 
   .hero-badge {
