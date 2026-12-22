@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowDownRight,
@@ -21,9 +19,13 @@ import {
   Sparkles,
   X as CloseIcon,
 } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import ossumxMark from "@/assets/ossumx-mark.png.asset.json";
-import { submitInquiry } from "@/lib/inquiries.functions";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { inquiryServiceOptions, inquirySubmissionSchema } from "@/lib/inquiries.schema";
 
 const serviceCards = [
@@ -111,10 +113,30 @@ const projects = [
 ];
 
 const processSteps = [
-  { number: "01", name: "Discover", description: "Understand the idea, goals and requirements.", icon: Search },
-  { number: "02", name: "Design", description: "Shape the experience, structure and visual direction.", icon: PenTool },
-  { number: "03", name: "Build", description: "Develop the solution using appropriate technologies.", icon: Code2 },
-  { number: "04", name: "Deliver", description: "Refine, test and prepare the final experience.", icon: Send },
+  {
+    number: "01",
+    name: "Discover",
+    description: "Understand the idea, goals and requirements.",
+    icon: Search,
+  },
+  {
+    number: "02",
+    name: "Design",
+    description: "Shape the experience, structure and visual direction.",
+    icon: PenTool,
+  },
+  {
+    number: "03",
+    name: "Build",
+    description: "Develop the solution using appropriate technologies.",
+    icon: Code2,
+  },
+  {
+    number: "04",
+    name: "Deliver",
+    description: "Refine, test and prepare the final experience.",
+    icon: Send,
+  },
 ];
 
 const teamRoles = [
@@ -162,56 +184,97 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const [serviceRequired, setServiceRequired] = useState("");
   const [notice, setNotice] = useState("");
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const sendInquiry = useServerFn(submitInquiry);
-  const inquiry = useMutation({
-    mutationFn: sendInquiry,
-    onSuccess: (result) => {
-      if (result.ok) {
-        setNotice("Thank you — your inquiry has been received.");
-        setServiceRequired("");
-        formRef.current?.reset();
-        return;
-      }
-
-      setNotice("We couldn't save your inquiry just now. Please try again.");
-    },
-    onError: () => {
-      setNotice("We couldn't save your inquiry just now. Please try again.");
-    },
-  });
 
   useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
+
     const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            const siblings =
+              entry.target.parentElement?.querySelectorAll<HTMLElement>(":scope > .reveal");
+            if (siblings) {
+              const revealIndex = Array.from(siblings).indexOf(entry.target);
+              entry.target.style.transitionDelay = `${Math.min(revealIndex, 5) * 70}ms`;
+            }
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
 
     revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
+    return () => {
+      document.documentElement.classList.remove("motion-ready");
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 18);
+    const sections = navItems
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.1, 0.25] },
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => {
+      sectionObserver.disconnect();
+      window.removeEventListener("scroll", updateHeader);
+    };
   }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
 
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const closeButton = document.querySelector<HTMLButtonElement>(".project-dialog-close");
+    closeButton?.focus();
+
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelectedProject(null);
     };
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+      previousFocus?.focus();
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [selectedProject]);
+  }, [menuOpen]);
 
   function handleInquirySubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -229,7 +292,6 @@ function Index() {
       company: valueFor("company"),
       serviceRequired: valueFor("serviceRequired"),
       projectDetails: valueFor("projectDetails"),
-      website: valueFor("website"),
     });
 
     if (!parsed.success) {
@@ -237,31 +299,49 @@ function Index() {
       return;
     }
 
-    inquiry.mutate({ data: parsed.data });
+    setNotice(
+      "This form is not connected to a submission service. Your inquiry has not been sent.",
+    );
   }
 
   return (
     <div className="site-shell">
-      <header className="topbar">
+      <header className={`topbar${headerScrolled ? " is-scrolled" : ""}`}>
         <div className="topbar-inner">
           <a className="brand-lockup" href="#home" aria-label="OSSUMX DIGITAL home">
-            <img className="brand-mark" src={ossumxMark.url} alt="" />
-            <span className="brand-name">
-              OSSUMX
-              <span>DIGITAL</span>
-            </span>
+            <picture>
+              <source media="(max-width: 560px)" srcSet="/logo-mobile.png" />
+              <img
+                className="brand-mark"
+                src="/logo.png"
+                alt=""
+                width="160"
+                height="52"
+                decoding="async"
+              />
+            </picture>
           </a>
 
-          <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
+          <nav
+            className={`main-nav${menuOpen ? " is-open" : ""}`}
+            id="main-navigation"
+            aria-label="Main navigation"
+          >
             {navItems.map((item) => (
-              <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)}>
+              <a
+                key={item.label}
+                href={item.href}
+                className={activeSection === item.href.slice(1) ? "is-active" : ""}
+                aria-current={activeSection === item.href.slice(1) ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
                 {item.label}
               </a>
             ))}
           </nav>
 
           <a className="button button-primary topbar-cta" href="#contact">
-            Start a Project <ArrowUpRight aria-hidden="true" size={16} />
+            Start a Project <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           <button
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
@@ -271,7 +351,7 @@ function Index() {
             onClick={() => setMenuOpen((open) => !open)}
             type="button"
           >
-            {menuOpen ? <CloseIcon size={22} /> : <Menu size={22} />}
+            {menuOpen ? <CloseIcon size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </header>
@@ -308,7 +388,11 @@ function Index() {
             </div>
           </div>
 
-          <div className="hero-art reveal" aria-label="Emerald glass X sculpture with floating geometric forms" role="img">
+          <div
+            className="hero-art reveal"
+            aria-label="Emerald glass X sculpture with floating geometric forms"
+            role="img"
+          >
             <div className="hero-art-halo" />
             <div className="hero-orbit hero-orbit-one" />
             <div className="hero-orbit hero-orbit-two" />
@@ -354,15 +438,23 @@ function Index() {
           </div>
         </section>
 
-        <section className="section-wrap services-section" id="services" aria-labelledby="services-title">
+        <section
+          className="section-wrap services-section"
+          id="services"
+          aria-labelledby="services-title"
+        >
           <div className="section-heading reveal">
             <div>
-              <p className="eyebrow">OUR SERVICES <span>01 / 04</span></p>
-              <h2 id="services-title">Digital solutions <span>built for what’s next.</span></h2>
+              <p className="eyebrow">
+                OUR SERVICES <span>01 / 04</span>
+              </p>
+              <h2 id="services-title">
+                Digital solutions <span>built for what’s next.</span>
+              </h2>
             </div>
             <p className="section-intro">
-              From powerful digital products to intelligent automation, we turn ideas into meaningful
-              experiences.
+              From powerful digital products to intelligent automation, we turn ideas into
+              meaningful experiences.
             </p>
           </div>
 
@@ -370,7 +462,10 @@ function Index() {
             {serviceCards.map((service, index) => {
               const Icon = service.icon;
               return (
-                <article className={`service-card service-card-${service.visual} reveal`} key={service.title}>
+                <article
+                  className={`service-card service-card-${service.visual} reveal`}
+                  key={service.title}
+                >
                   <div className="service-card-top">
                     <span className="service-index">{service.index}</span>
                     <ArrowUpRight className="service-arrow" aria-hidden="true" size={18} />
@@ -378,14 +473,19 @@ function Index() {
                   <div className="service-visual" aria-hidden="true">
                     <span className="service-orb" />
                     <span className="service-orbit" />
-                    <span className="service-icon-tile"><Icon size={29} strokeWidth={1.6} /></span>
+                    <span className="service-icon-tile">
+                      <Icon size={29} strokeWidth={1.6} />
+                    </span>
                     <span className="service-visual-spark">✳</span>
                   </div>
                   <div className="service-content">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
                   </div>
-                  <span className="service-card-glow" style={{ animationDelay: `${index * 0.3}s` }} />
+                  <span
+                    className="service-card-glow"
+                    style={{ animationDelay: `${index * 0.3}s` }}
+                  />
                 </article>
               );
             })}
@@ -396,8 +496,12 @@ function Index() {
           <div className="section-wrap">
             <div className="section-heading work-heading reveal">
               <div>
-                <p className="eyebrow">WORK IN FOCUS <span>02 / 04</span></p>
-                <h2 id="work-title">Ideas into <span>digital experiences.</span></h2>
+                <p className="eyebrow">
+                  WORK IN FOCUS <span>02 / 04</span>
+                </p>
+                <h2 id="work-title">
+                  Ideas into <span>digital experiences.</span>
+                </h2>
               </div>
               <p className="section-intro">
                 A selection of projects across digital products, platforms and innovation.
@@ -406,7 +510,10 @@ function Index() {
 
             <div className="project-grid">
               {projects.map((project, index) => (
-                <article className={`project-card reveal project-${project.visual}`} key={project.name}>
+                <article
+                  className={`project-card reveal project-${project.visual}`}
+                  key={project.name}
+                >
                   <button
                     className={`project-preview project-preview-${project.visual}`}
                     onClick={() => setSelectedProject(project)}
@@ -415,7 +522,9 @@ function Index() {
                   >
                     <ProjectPlaceholder kind={project.visual} />
                     <span className="preview-label">CONCEPT PREVIEW · PLACEHOLDER</span>
-                    <span className="preview-open"><ArrowUpRight size={17} /></span>
+                    <span className="preview-open">
+                      <ArrowUpRight size={17} />
+                    </span>
                   </button>
                   <div className="project-meta">
                     <div className="project-copy">
@@ -439,14 +548,20 @@ function Index() {
 
         <section className="about-process section-wrap" id="about" aria-labelledby="about-title">
           <div className="about-panel reveal">
-            <p className="eyebrow">WHY OSSUMX <span>03 / 04</span></p>
-            <h2 id="about-title">A design and engineering team <span>for what’s next.</span></h2>
+            <p className="eyebrow">
+              WHY OSSUMX <span>03 / 04</span>
+            </p>
+            <h2 id="about-title">
+              A design and engineering team <span>for what’s next.</span>
+            </h2>
             <p className="about-description">
               OSSUMX DIGITAL brings technology, creativity and problem-solving together to create
-              meaningful digital experiences. We work across development, intelligent systems, design
-              and digital growth to help ideas move forward.
+              meaningful digital experiences. We work across development, intelligent systems,
+              design and digital growth to help ideas move forward.
             </p>
-            <a className="text-link" href="#team">Meet the capabilities <ArrowRight size={16} /></a>
+            <a className="text-link" href="#team">
+              Meet the capabilities <ArrowRight size={16} />
+            </a>
             <div className="about-glass-composition" aria-hidden="true">
               <span className="about-cube about-cube-one" />
               <span className="about-cube about-cube-two" />
@@ -458,14 +573,18 @@ function Index() {
 
           <div className="process-panel reveal" aria-labelledby="process-title">
             <p className="eyebrow">OUR PROCESS</p>
-            <h2 id="process-title">From vision <span>to reality.</span></h2>
+            <h2 id="process-title">
+              From vision <span>to reality.</span>
+            </h2>
             <div className="process-line" aria-hidden="true" />
             <ol className="process-list">
               {processSteps.map((step) => {
                 const Icon = step.icon;
                 return (
                   <li className="process-step" key={step.number}>
-                    <div className="process-icon"><Icon size={22} strokeWidth={1.7} /></div>
+                    <div className="process-icon">
+                      <Icon size={22} strokeWidth={1.7} />
+                    </div>
                     <span className="process-number">{step.number}</span>
                     <h3>{step.name}</h3>
                     <p>{step.description}</p>
@@ -480,7 +599,9 @@ function Index() {
           <div className="section-wrap team-inner">
             <div className="team-heading reveal">
               <p className="eyebrow">OUR TEAM</p>
-              <h2 id="team-title">Many disciplines. <span>One direction.</span></h2>
+              <h2 id="team-title">
+                Many disciplines. <span>One direction.</span>
+              </h2>
               <p>Role-based capabilities, brought together around the work.</p>
             </div>
             <div className="team-grid">
@@ -489,7 +610,9 @@ function Index() {
                 return (
                   <article className="team-role reveal" key={role.name}>
                     <span className="team-role-index">0{index + 1}</span>
-                    <div className="team-role-icon"><Icon size={20} strokeWidth={1.7} /></div>
+                    <div className="team-role-icon">
+                      <Icon size={20} strokeWidth={1.7} />
+                    </div>
                     <h3>{role.name}</h3>
                     <span className="role-label">ROLE / CAPABILITY</span>
                   </article>
@@ -499,61 +622,108 @@ function Index() {
           </div>
         </section>
 
-        <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+        <section
+          className="contact-section section-wrap"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
           <div className="contact-panel">
             <div className="contact-copy reveal">
-              <p className="eyebrow eyebrow-light">START A CONVERSATION <span>04 / 04</span></p>
-              <h2 id="contact-title">Have an idea? <span>Let’s build it.</span></h2>
-              <p>
-                Tell us what you’re imagining. Let’s explore how we can bring it to life.
+              <p className="eyebrow eyebrow-light">
+                START A CONVERSATION <span>04 / 04</span>
               </p>
+              <h2 id="contact-title">
+                Have an idea? <span>Let’s build it.</span>
+              </h2>
+              <p>Tell us what you’re imagining. Let’s explore how we can bring it to life.</p>
               <div className="contact-orbit-art" aria-hidden="true">
                 <div className="contact-orbit-ring" />
                 <div className="contact-orbit-ring contact-orbit-ring-two" />
-                <div className="contact-send-icon"><Send size={39} strokeWidth={1.35} /></div>
+                <div className="contact-send-icon">
+                  <Send size={39} strokeWidth={1.35} />
+                </div>
                 <span className="contact-spark contact-spark-one">✳</span>
                 <span className="contact-spark contact-spark-two">✦</span>
               </div>
-              <div className="contact-note"><span /> THOUGHTFUL BY DESIGN. BUILT TO MOVE.</div>
+              <div className="contact-note">
+                <span /> THOUGHTFUL BY DESIGN. BUILT TO MOVE.
+              </div>
             </div>
 
             <div className="contact-form-wrap reveal">
               <div className="form-heading">
                 <span>PROJECT INQUIRY</span>
-                <span className="form-secure"><span /> PRIVATE & SECURE</span>
+                <span className="form-status">NOT CONNECTED</span>
               </div>
-              <form className="inquiry-form" ref={formRef} onSubmit={handleInquirySubmit}>
+              <form className="inquiry-form" onSubmit={handleInquirySubmit}>
                 <div className="form-row">
                   <label className="form-field">
-                    <span>Name <span className="required-mark">*</span></span>
-                    <input name="name" type="text" placeholder="Your name" autoComplete="name" minLength={1} maxLength={100} required />
+                    <span>
+                      Name <span className="required-mark">*</span>
+                    </span>
+                    <input
+                      name="name"
+                      type="text"
+                      placeholder="Your name"
+                      autoComplete="name"
+                      minLength={1}
+                      maxLength={100}
+                      required
+                    />
                   </label>
                   <label className="form-field">
-                    <span>Email <span className="required-mark">*</span></span>
-                    <input name="email" type="email" placeholder="you@example.com" autoComplete="email" maxLength={254} required />
+                    <span>
+                      Email <span className="required-mark">*</span>
+                    </span>
+                    <input
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
+                    />
                   </label>
                 </div>
                 <label className="form-field">
-                  <span>Company <span className="optional-mark">OPTIONAL</span></span>
-                  <input name="company" type="text" placeholder="Your company" autoComplete="organization" maxLength={150} />
+                  <span>
+                    Company <span className="optional-mark">OPTIONAL</span>
+                  </span>
+                  <input
+                    name="company"
+                    type="text"
+                    placeholder="Your company"
+                    autoComplete="organization"
+                    maxLength={150}
+                  />
                 </label>
                 <div className="form-field select-field">
-                  <span id="service-label">Service required <span className="required-mark">*</span></span>
+                  <span id="service-label">
+                    Service required <span className="required-mark">*</span>
+                  </span>
                   <Select value={serviceRequired} onValueChange={setServiceRequired}>
-                    <SelectTrigger aria-labelledby="service-label" aria-required="true" className="inquiry-select">
+                    <SelectTrigger
+                      aria-labelledby="service-label"
+                      aria-required="true"
+                      className="inquiry-select"
+                    >
                       <SelectValue placeholder="Choose a service" />
                       <ChevronDown size={16} aria-hidden="true" />
                     </SelectTrigger>
                     <SelectContent>
                       {inquiryServiceOptions.map((option) => (
-                        <SelectItem key={option} value={option}>{option}</SelectItem>
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   <input name="serviceRequired" type="hidden" value={serviceRequired} />
                 </div>
                 <label className="form-field">
-                  <span>Project details <span className="required-mark">*</span></span>
+                  <span>
+                    Project details <span className="required-mark">*</span>
+                  </span>
                   <textarea
                     name="projectDetails"
                     placeholder="A few details about what you have in mind..."
@@ -562,18 +732,18 @@ function Index() {
                     maxLength={3000}
                     required
                   />
-                  <span className="field-hint">Share the idea, goals or requirements. Up to 3,000 characters.</span>
+                  <span className="field-hint">
+                    Share the idea, goals or requirements. Up to 3,000 characters.
+                  </span>
                 </label>
-                <label className="honeypot" aria-hidden="true">
-                  <span>Leave this field empty</span>
-                  <input name="website" type="text" tabIndex={-1} autoComplete="off" />
-                </label>
-                <button className="button button-submit" type="submit" disabled={inquiry.isPending}>
-                  {inquiry.isPending ? "Sending inquiry…" : "Submit inquiry"}
-                  {inquiry.isPending ? <span className="submit-spinner" /> : <ArrowRight size={17} aria-hidden="true" />}
+                <button className="button button-submit" type="submit">
+                  Check details
+                  <ArrowRight size={17} aria-hidden="true" />
                 </button>
-                <p className="form-notice" role="status" aria-live="polite">{notice}</p>
-                <p className="form-privacy"><Check size={14} /> Your project details are handled privately.</p>
+                <p className="form-notice" role="status" aria-live="polite">
+                  {notice}
+                </p>
+                <p className="form-note">Your details stay in this browser and are not sent.</p>
               </form>
             </div>
           </div>
@@ -584,13 +754,18 @@ function Index() {
         <div className="footer-main section-wrap">
           <div className="footer-brand">
             <a className="brand-lockup" href="#home" aria-label="OSSUMX DIGITAL home">
-              <img className="brand-mark" src={ossumxMark.url} alt="" />
-              <span className="brand-name">
-                OSSUMX
-                <span>DIGITAL</span>
-              </span>
+              <picture>
+                <source media="(max-width: 560px)" srcSet="/logo-mobile.png" />
+                <img
+                  className="brand-mark"
+                  src="/logo.png"
+                  alt=""
+                  width="160"
+                  height="52"
+                  decoding="async"
+                />
+              </picture>
             </a>
-            <p>Think Big. Build Smart. Grow Together.</p>
           </div>
           <div className="footer-column">
             <h2>EXPLORE</h2>
@@ -609,16 +784,24 @@ function Index() {
           <div className="footer-column footer-socials">
             <h2>FIND US</h2>
             <div className="social-placeholders" aria-label="Social link placeholders">
-              <span aria-label="LinkedIn link placeholder" title="Social link placeholder"><Linkedin size={17} /></span>
-              <span aria-label="Instagram link placeholder" title="Social link placeholder"><Sparkles size={17} /></span>
+              <span aria-label="LinkedIn link placeholder" title="Social link placeholder">
+                <Linkedin size={17} />
+              </span>
+              <span aria-label="Instagram link placeholder" title="Social link placeholder">
+                <Sparkles size={17} />
+              </span>
               <span className="social-placeholder-label">Links coming soon</span>
             </div>
-            <a className="footer-contact-link" href="#contact">Start a conversation <ArrowUpRight size={15} /></a>
+            <a className="footer-contact-link" href="#contact">
+              Start a conversation <ArrowUpRight size={15} />
+            </a>
           </div>
         </div>
         <div className="footer-bottom section-wrap">
           <span>© {new Date().getFullYear()} OSSUMX DIGITAL. All rights reserved.</span>
-          <span className="footer-bottom-note">CREATIVE TECHNOLOGY STUDIO · THINK BIG. BUILD SMART.</span>
+          <span className="footer-bottom-note">
+            CREATIVE TECHNOLOGY STUDIO · THINK BIG. BUILD SMART.
+          </span>
           <a href="#home">Back to top ↑</a>
         </div>
       </footer>
@@ -643,12 +826,19 @@ function Index() {
             <p className="eyebrow">SELECTED PROJECT</p>
             <h2 id="project-dialog-title">{selectedProject.name}</h2>
             <p className="dialog-category">{selectedProject.category}</p>
-            <div className="dialog-preview"><ProjectPlaceholder kind={selectedProject.visual} /></div>
+            <div className="dialog-preview">
+              <ProjectPlaceholder kind={selectedProject.visual} />
+            </div>
             <p className="dialog-description">{selectedProject.summary}</p>
             <p className="dialog-placeholder-note">
-              This is a conceptual placeholder, not a project screenshot. Original project imagery was not supplied.
+              This is a conceptual placeholder, not a project screenshot. Original project imagery
+              was not supplied.
             </p>
-            <button className="button button-secondary dialog-close-action" onClick={() => setSelectedProject(null)} type="button">
+            <button
+              className="button button-secondary dialog-close-action"
+              onClick={() => setSelectedProject(null)}
+              type="button"
+            >
               Close details <Check size={16} />
             </button>
           </section>
@@ -662,14 +852,39 @@ function ProjectPlaceholder({ kind }: { kind: string }) {
   return (
     <div className={`placeholder-canvas placeholder-${kind}`} aria-hidden="true">
       <div className="placeholder-window">
-        <div className="placeholder-window-bar"><span /><span /><span /><i /></div>
+        <div className="placeholder-window-bar">
+          <span />
+          <span />
+          <span />
+          <i />
+        </div>
         <div className="placeholder-window-body">
-          <div className="placeholder-sidebar"><span /><span /><span /><span /></div>
+          <div className="placeholder-sidebar">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="placeholder-screen">
-            <div className="placeholder-screen-top"><i /><b /></div>
-            <div className="placeholder-screen-feature"><span /><i /><b /></div>
-            <div className="placeholder-screen-cards"><span /><span /><span /></div>
-            <div className="placeholder-screen-lines"><span /><span /><span /></div>
+            <div className="placeholder-screen-top">
+              <i />
+              <b />
+            </div>
+            <div className="placeholder-screen-feature">
+              <span />
+              <i />
+              <b />
+            </div>
+            <div className="placeholder-screen-cards">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="placeholder-screen-lines">
+              <span />
+              <span />
+              <span />
+            </div>
           </div>
         </div>
       </div>

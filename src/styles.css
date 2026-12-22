@@ -79,7 +79,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--background);
   color: var(--body-text);
   font-family: "Inter", sans-serif;
@@ -151,10 +150,16 @@ textarea:focus-visible {
   width: min(1392px, calc(100% - 64px));
   margin: 14px auto 0;
   border: 1px solid color-mix(in oklab, var(--line) 75%, white);
-  border-radius: 20px;
-  background: color-mix(in oklab, white 86%, transparent);
+  border-radius: 24px;
+  background: color-mix(in oklab, white 77%, transparent);
   box-shadow: 0 12px 40px -28px color-mix(in oklab, var(--navy) 37%, transparent);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(18px);
+}
+
+.topbar.is-scrolled {
+  border-color: color-mix(in oklab, var(--line) 58%, white);
+  background: color-mix(in oklab, white 84%, transparent);
+  box-shadow: 0 16px 44px -24px color-mix(in oklab, var(--navy) 42%, transparent);
 }
 
 .topbar-inner {
@@ -177,28 +182,11 @@ textarea:focus-visible {
 
 .brand-mark {
   display: block;
-  width: 77px;
-  height: 45px;
-  object-fit: contain;
+  width: 160px;
+  height: 52px;
+  object-fit: cover;
+  object-position: center;
   mix-blend-mode: multiply;
-}
-
-.brand-name {
-  display: flex;
-  flex-direction: column;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-
-.brand-name span {
-  padding-top: 3px;
-  font-family: "Inter", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.19em;
 }
 
 .main-nav {
@@ -238,6 +226,14 @@ textarea:focus-visible {
   transform: scaleX(1);
 }
 
+.main-nav a.is-active {
+  color: var(--deep-green);
+}
+
+.main-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -259,6 +255,13 @@ textarea:focus-visible {
 
 .button:hover {
   transform: translateY(-2px);
+}
+
+.button:active,
+.menu-toggle:active,
+.project-view:active,
+.project-preview:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .button-primary {
@@ -341,7 +344,6 @@ textarea:focus-visible {
 }
 
 .status-dot,
-.form-secure span,
 .contact-note span {
   width: 7px;
   height: 7px;
@@ -1935,7 +1937,7 @@ textarea:focus-visible {
   letter-spacing: 0.16em;
 }
 
-.form-secure {
+.form-status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1944,13 +1946,6 @@ textarea:focus-visible {
   font-weight: 600;
   letter-spacing: 0.14em;
   white-space: nowrap;
-}
-
-.form-secure span {
-  width: 5px;
-  height: 5px;
-  flex-basis: 5px;
-  background: var(--teal);
 }
 
 .inquiry-form {
@@ -2057,14 +2052,6 @@ textarea:focus-visible {
   font-weight: 400;
 }
 
-.honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
 .button-submit {
   width: 100%;
   min-height: 47px;
@@ -2083,20 +2070,6 @@ textarea:focus-visible {
   box-shadow: 0 15px 26px -14px color-mix(in oklab, var(--teal) 85%, transparent);
 }
 
-.button-submit:disabled {
-  cursor: progress;
-  opacity: 0.76;
-}
-
-.submit-spinner {
-  width: 17px;
-  height: 17px;
-  border: 2px solid color-mix(in oklab, white 35%, transparent);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spinner-turn 700ms linear infinite;
-}
-
 .form-notice {
   min-height: 17px;
   margin: -5px 0 -7px;
@@ -2105,7 +2078,7 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
-.form-privacy {
+.form-note {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2113,10 +2086,6 @@ textarea:focus-visible {
   margin: -2px 0 0;
   color: color-mix(in oklab, white 55%, transparent);
   font-size: 8px;
-}
-
-.form-privacy svg {
-  color: var(--teal);
 }
 
 .site-footer {
@@ -2129,21 +2098,6 @@ textarea:focus-visible {
   grid-template-columns: minmax(210px, 1.25fr) repeat(3, minmax(130px, 0.8fr));
   gap: 40px;
   padding-block: 53px 44px;
-}
-
-.footer-brand .brand-mark {
-  width: 71px;
-  height: 42px;
-}
-
-.footer-brand .brand-name {
-  font-size: 16px;
-}
-
-.footer-brand p {
-  margin: 12px 0 0 3px;
-  color: var(--soft-text);
-  font-size: 10px;
 }
 
 .footer-column {
@@ -2334,6 +2288,17 @@ textarea:focus-visible {
   transform: translateY(0);
 }
 
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes globe-hover {
   0%,
   100% {
@@ -2495,38 +2460,30 @@ textarea:focus-visible {
     top: 9px;
     width: calc(100% - 24px);
     margin-top: 9px;
-    border-radius: 16px;
+    border-radius: 24px;
   }
 
   .topbar-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    min-height: 64px;
-    padding: 6px 12px;
+    min-height: 60px;
+    padding: 4px 10px;
   }
 
   .brand-mark {
-    width: 62px;
-    height: 38px;
-  }
-
-  .brand-name {
-    font-size: 15px;
-  }
-
-  .brand-name span {
-    font-size: 9px;
+    width: 132px;
+    height: 43px;
   }
 
   .topbar-cta {
-    min-height: 39px;
-    padding-inline: 13px;
-    font-size: 10px;
+    min-height: 35px;
+    padding-inline: 11px;
+    font-size: 9px;
   }
 
   .menu-toggle {
     display: flex;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
 
   .main-nav {
@@ -2539,7 +2496,7 @@ textarea:focus-visible {
     align-items: stretch;
     gap: 0;
     border: 1px solid var(--line);
-    border-radius: 17px;
+    border-radius: 22px;
     background: color-mix(in oklab, white 94%, var(--ice));
     box-shadow: var(--surface-shadow);
     padding: 8px 13px;
@@ -2547,6 +2504,7 @@ textarea:focus-visible {
 
   .main-nav.is-open {
     display: flex;
+    animation: mobile-menu-in 180ms ease-out both;
   }
 
   .main-nav a {
@@ -2707,6 +2665,78 @@ textarea:focus-visible {
 }
 
 @media (max-width: 560px) {
+  html {
+    background: var(--background);
+  }
+
+  body {
+    isolation: isolate;
+    background: transparent;
+  }
+
+  body::before,
+  body::after {
+    position: fixed;
+    z-index: -1;
+    inset: -3%;
+    background-repeat: no-repeat;
+    content: "";
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  body::before {
+    background:
+      radial-gradient(ellipse 76% 17% at 16% 12%, color-mix(in oklab, var(--teal) 15%, transparent), transparent 82%),
+      radial-gradient(ellipse 78% 15% at 86% 32%, color-mix(in oklab, var(--emerald) 11%, transparent), transparent 82%),
+      radial-gradient(ellipse 80% 18% at 19% 55%, color-mix(in oklab, var(--teal) 12%, transparent), transparent 82%),
+      radial-gradient(ellipse 78% 17% at 82% 78%, color-mix(in oklab, var(--emerald) 10%, transparent), transparent 82%),
+      radial-gradient(ellipse 74% 14% at 38% 97%, color-mix(in oklab, var(--teal) 11%, transparent), transparent 82%);
+    animation: mobile-ambient-flow 38s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    opacity: 0.6;
+    background:
+      radial-gradient(ellipse 48% 20% at 78% 16%, color-mix(in oklab, white 55%, transparent), transparent 80%),
+      radial-gradient(ellipse 55% 22% at 17% 43%, color-mix(in oklab, white 44%, transparent), transparent 82%),
+      radial-gradient(ellipse 52% 21% at 81% 69%, color-mix(in oklab, var(--mint) 43%, transparent), transparent 82%);
+    animation: mobile-orb-drift 52s ease-in-out infinite alternate;
+  }
+
+  .site-shell {
+    background: transparent;
+  }
+
+  .capabilities {
+    background: color-mix(in oklab, white 62%, transparent);
+  }
+
+  .work-section {
+    background: color-mix(in oklab, white 56%, transparent);
+  }
+
+  .team-section {
+    background: color-mix(in oklab, white 52%, transparent);
+  }
+
+  .site-footer {
+    background: color-mix(in oklab, white 62%, transparent);
+  }
+
+  .topbar {
+    z-index: 40;
+    border-color: color-mix(in oklab, white 50%, var(--line));
+    background: color-mix(in oklab, white 73%, transparent);
+    box-shadow: 0 12px 34px -25px color-mix(in oklab, var(--navy) 44%, transparent);
+    backdrop-filter: blur(18px) saturate(1.12);
+    -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  }
+
+  .topbar.is-scrolled {
+    background: color-mix(in oklab, white 70%, transparent);
+  }
+
   .section-wrap,
   .capabilities-inner {
     width: calc(100% - 36px);
@@ -2714,43 +2744,67 @@ textarea:focus-visible {
 
   .topbar {
     width: calc(100% - 18px);
-    border-radius: 15px;
+    border-radius: 24px;
   }
 
   .topbar-inner {
     grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 7px;
-    padding-inline: 9px;
+    gap: 6px;
+    min-height: 56px;
+    padding: 3px 8px;
   }
 
   .brand-lockup {
-    gap: 3px;
+    gap: 0;
   }
 
   .brand-mark {
-    width: 53px;
-    height: 34px;
-  }
-
-  .brand-name {
-    font-size: 13px;
-  }
-
-  .brand-name span {
-    font-size: 8px;
+    width: clamp(112px, 36vw, 144px);
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: normal;
   }
 
   .topbar-cta {
-    min-height: 35px;
-    gap: 5px;
-    padding-inline: 10px;
+    min-height: 33px;
+    gap: 3px;
+    padding-inline: 7px;
     font-size: 9px;
   }
 
   .menu-toggle {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 12px;
+  }
+
+  .menu-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .main-nav {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.98);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 0s linear 180ms;
+  }
+
+  .main-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    animation: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 0s;
   }
 
   .hero {
@@ -2770,14 +2824,14 @@ textarea:focus-visible {
   }
 
   .hero h1 {
-    max-width: 440px;
-    font-size: clamp(43px, 12vw, 59px);
+    max-width: 100%;
+    font-size: clamp(27px, 8.5vw, 36px);
     line-height: 0.98;
   }
 
   .hero-description {
     max-width: 440px;
-    margin-block: 17px 20px;
+    margin-block: 20px;
     font-size: 12px;
   }
 
@@ -2792,27 +2846,45 @@ textarea:focus-visible {
     font-size: 10px;
   }
 
+  .topbar .topbar-cta {
+    min-height: 33px;
+    gap: 3px;
+    padding-inline: 6px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
   .hero-footnote {
     margin-top: 23px;
   }
 
   .hero-art {
-    height: 351px;
-    margin: 1px -13px -15px;
+    display: none;
   }
 
   .hero-globe {
-    width: min(270px, 69vw);
+    width: min(124px, 25vw);
+    animation-duration: 9s;
+  }
+
+  .sculpture-x {
+    animation-duration: 28s;
+  }
+
+  .float-sphere {
+    animation-duration: 7s;
   }
 
   .hero-orbit {
-    width: 102%;
+    width: 118%;
   }
 
   .hero-art-caption {
-    right: 9%;
-    left: 9%;
-    bottom: 2%;
+    display: none;
+  }
+
+  .hero-annotation {
+    display: none;
   }
 
   .annotation-one {
@@ -3115,27 +3187,45 @@ textarea:focus-visible {
   .dialog-preview {
     height: 185px;
   }
+
+  .motion-ready .reveal {
+    transition-duration: 480ms;
+  }
 }
 
 @media (max-width: 365px) {
   .brand-mark {
-    width: 46px;
-  }
-
-  .brand-name {
-    font-size: 12px;
+    width: clamp(108px, 36vw, 130px);
   }
 
   .topbar-cta {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: clamp(27px, 8.5vw, 31px);
   }
 
   .project-view {
     font-size: 8px;
+  }
+}
+
+@keyframes mobile-ambient-flow {
+  from {
+    transform: translate3d(-0.45%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0.45%, 0.35%, 0) scale(1.015);
+  }
+}
+
+@keyframes mobile-orb-drift {
+  from {
+    transform: translate3d(0.3%, -0.3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-0.3%, 0.3%, 0) scale(1.012);
   }
 }
 
@@ -3153,5 +3243,10 @@ textarea:focus-visible {
   .motion-ready .reveal.is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  body::before,
+  body::after {
+    will-change: auto;
   }
 }

@@ -9,7 +9,6 @@ describe("project inquiry validation", () => {
       company: "  Studio North  ",
       serviceRequired: "Web Development",
       projectDetails: "  We need a new business website.  ",
-      website: "",
     });
 
     expect(result.success).toBe(true);
@@ -25,7 +24,6 @@ describe("project inquiry validation", () => {
       email: "not-an-email",
       serviceRequired: "Something else",
       projectDetails: "Short",
-      website: "",
     });
 
     expect(result.success).toBe(false);
@@ -38,7 +36,6 @@ describe("project inquiry validation", () => {
       company: "C".repeat(151),
       serviceRequired: "AI & Automation",
       projectDetails: "D".repeat(3001),
-      website: "",
     });
 
     expect(result.success).toBe(false);
