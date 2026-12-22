@@ -129,20 +129,21 @@ textarea:focus-visible {
 }
 
 .site-shell {
+  --hero-x: 0;
+  --hero-y: 0;
   position: relative;
+  isolation: isolate;
   overflow: clip;
-  background:
-    radial-gradient(
-      ellipse at 87% 8%,
-      color-mix(in oklab, var(--teal) 9%, transparent),
-      transparent 34rem
-    ),
-    radial-gradient(
-      ellipse at 2% 28%,
-      color-mix(in oklab, var(--emerald) 6%, transparent),
-      transparent 30rem
-    ),
-    var(--background);
+  background: transparent;
+}
+
+.site-bg {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
 }
 
 .section-wrap,
@@ -303,23 +304,11 @@ textarea:focus-visible {
 }
 
 .hero {
-  --hero-x: 0;
-  --hero-y: 0;
   position: relative;
   display: grid;
   min-height: min(860px, calc(100svh - 24px));
   place-items: center;
-  overflow: hidden;
-  isolation: isolate;
   padding: 88px 0 104px;
-}
-
-.hero-bg {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 .hero-aurora {
@@ -860,7 +849,8 @@ textarea:focus-visible {
 
 .capabilities {
   border-block: 1px solid color-mix(in oklab, var(--line) 85%, white);
-  background: color-mix(in oklab, white 79%, var(--ice));
+  background: color-mix(in oklab, white 28%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 .capabilities-inner {
@@ -1150,18 +1140,7 @@ textarea:focus-visible {
 .work-section {
   position: relative;
   padding-block: 90px 102px;
-  background:
-    radial-gradient(
-      ellipse at 10% 12%,
-      color-mix(in oklab, var(--teal) 8%, transparent),
-      transparent 27rem
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, white 58%, var(--ice)),
-      color-mix(in oklab, white 80%, var(--mint)) 54%,
-      var(--background)
-    );
+  background: transparent;
 }
 
 .work-section::before,
@@ -1887,11 +1866,7 @@ textarea:focus-visible {
 .team-section {
   position: relative;
   padding-block: 78px 91px;
-  background: linear-gradient(
-    145deg,
-    color-mix(in oklab, white 64%, var(--ice)),
-    color-mix(in oklab, var(--mint) 56%, white)
-  );
+  background: transparent;
 }
 
 .team-section::before,
@@ -2383,7 +2358,8 @@ textarea:focus-visible {
 
 .site-footer {
   border-top: 1px solid color-mix(in oklab, var(--line) 78%, white);
-  background: color-mix(in oklab, white 84%, var(--ice));
+  background: color-mix(in oklab, white 34%, transparent);
+  backdrop-filter: blur(10px);
 }
 
 .footer-main {
@@ -2966,90 +2942,20 @@ textarea:focus-visible {
   }
 
   body {
-    isolation: isolate;
-    background: transparent;
-  }
-
-  body::before,
-  body::after {
-    position: fixed;
-    z-index: -1;
-    inset: -3%;
-    background-repeat: no-repeat;
-    content: "";
-    pointer-events: none;
-    will-change: transform;
-  }
-
-  body::before {
-    background:
-      radial-gradient(
-        ellipse 76% 17% at 16% 12%,
-        color-mix(in oklab, var(--teal) 15%, transparent),
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 78% 15% at 86% 32%,
-        color-mix(in oklab, var(--emerald) 11%, transparent),
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 80% 18% at 19% 55%,
-        color-mix(in oklab, var(--teal) 12%, transparent),
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 78% 17% at 82% 78%,
-        color-mix(in oklab, var(--emerald) 10%, transparent),
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 74% 14% at 38% 97%,
-        color-mix(in oklab, var(--teal) 11%, transparent),
-        transparent 82%
-      );
-    animation: mobile-ambient-flow 38s ease-in-out infinite alternate;
-  }
-
-  body::after {
-    opacity: 0.6;
-    background:
-      radial-gradient(
-        ellipse 48% 20% at 78% 16%,
-        color-mix(in oklab, white 55%, transparent),
-        transparent 80%
-      ),
-      radial-gradient(
-        ellipse 55% 22% at 17% 43%,
-        color-mix(in oklab, white 44%, transparent),
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 52% 21% at 81% 69%,
-        color-mix(in oklab, var(--mint) 43%, transparent),
-        transparent 82%
-      );
-    animation: mobile-orb-drift 52s ease-in-out infinite alternate;
-  }
-
-  .site-shell {
-    background: transparent;
+    background: var(--background);
   }
 
   .capabilities {
-    background: color-mix(in oklab, white 62%, transparent);
+    background: color-mix(in oklab, white 26%, transparent);
   }
 
-  .work-section {
-    background: color-mix(in oklab, white 56%, transparent);
-  }
-
+  .work-section,
   .team-section {
-    background: color-mix(in oklab, white 52%, transparent);
+    background: transparent;
   }
 
   .site-footer {
-    background: color-mix(in oklab, white 62%, transparent);
+    background: color-mix(in oklab, white 30%, transparent);
   }
 
   .topbar {
@@ -3528,24 +3434,6 @@ textarea:focus-visible {
   }
 }
 
-@keyframes mobile-ambient-flow {
-  from {
-    transform: translate3d(-0.45%, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(0.45%, 0.35%, 0) scale(1.015);
-  }
-}
-
-@keyframes mobile-orb-drift {
-  from {
-    transform: translate3d(0.3%, -0.3%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(-0.3%, 0.3%, 0) scale(1.012);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3560,10 +3448,5 @@ textarea:focus-visible {
   .motion-ready .reveal.is-visible {
     opacity: 1;
     transform: none;
-  }
-
-  body::before,
-  body::after {
-    will-change: auto;
   }
 }
