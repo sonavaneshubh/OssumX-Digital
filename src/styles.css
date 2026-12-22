@@ -296,9 +296,8 @@ textarea:focus-visible {
   height: 44px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: white;
+  border: 0;
+  background: transparent;
   color: var(--navy);
   cursor: pointer;
 }
@@ -3008,7 +3007,6 @@ textarea:focus-visible {
   .menu-toggle {
     width: 38px;
     height: 38px;
-    border-radius: 12px;
   }
 
   .menu-toggle svg {

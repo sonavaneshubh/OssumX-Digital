@@ -9,7 +9,7 @@ import {
   ChevronDown,
   Clapperboard,
   Code2,
-  Grip,
+  Menu,
   Layers3,
   Linkedin,
   PenTool,
@@ -408,7 +408,7 @@ function Index() {
               onClick={() => setMenuOpen((open) => !open)}
               type="button"
             >
-              {menuOpen ? <CloseIcon size={19} /> : <Grip size={19} />}
+              {menuOpen ? <CloseIcon size={19} /> : <Menu size={19} />}
             </button>
           </div>
         </header>
