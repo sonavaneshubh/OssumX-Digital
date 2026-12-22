@@ -9,9 +9,9 @@ import {
   ChevronDown,
   Clapperboard,
   Code2,
+  Grip,
   Layers3,
   Linkedin,
-  Menu,
   PenTool,
   Search,
   Send,
@@ -185,7 +185,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [serviceRequired, setServiceRequired] = useState("");
   const [notice, setNotice] = useState("");
@@ -221,20 +220,7 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const updateHeader = () => {
-      const currentY = window.scrollY;
-      setHeaderScrolled(currentY > 18);
-      if (menuOpen || currentY <= 80) {
-        setHeaderHidden(false);
-      } else if (currentY > lastScrollY) {
-        setHeaderHidden(true);
-      } else if (currentY < lastScrollY) {
-        setHeaderHidden(false);
-      }
-      lastScrollY = currentY;
-    };
-    setHeaderHidden(false);
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 18);
     const sections = navItems
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((section): section is HTMLElement => Boolean(section));
@@ -256,7 +242,7 @@ function Index() {
       sectionObserver.disconnect();
       window.removeEventListener("scroll", updateHeader);
     };
-  }, [menuOpen]);
+  }, []);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -320,9 +306,7 @@ function Index() {
 
   return (
     <div className="site-shell">
-      <header
-        className={`topbar${headerScrolled ? " is-scrolled" : ""}${headerHidden ? " is-hidden" : ""}`}
-      >
+      <header className={`topbar${headerScrolled ? " is-scrolled" : ""}`}>
         <div className="topbar-inner">
           <a className="brand-lockup" href="#home" aria-label="OSSUMX DIGITAL home">
             <picture>
@@ -367,7 +351,7 @@ function Index() {
             onClick={() => setMenuOpen((open) => !open)}
             type="button"
           >
-            {menuOpen ? <CloseIcon size={19} /> : <Menu size={19} />}
+            {menuOpen ? <CloseIcon size={19} /> : <Grip size={19} />}
           </button>
         </div>
       </header>
