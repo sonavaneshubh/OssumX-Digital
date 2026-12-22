@@ -400,6 +400,9 @@ function Index() {
             <a className="button button-primary topbar-cta" href="#contact">
               Start a Project <ArrowUpRight aria-hidden="true" size={14} />
             </a>
+            <a className="button button-primary topbar-mobile-cta" href="#contact">
+              Get a Project
+            </a>
             <button
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}

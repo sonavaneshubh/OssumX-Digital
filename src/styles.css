@@ -290,6 +290,10 @@ textarea:focus-visible {
   font-size: 11px;
 }
 
+.topbar-mobile-cta {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;
@@ -2729,9 +2733,10 @@ textarea:focus-visible {
   }
 
   .topbar-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
     min-height: 48px;
-    padding: 4px 12px;
+    padding: 4px 10px;
   }
 
   .brand-lockup {
@@ -2748,8 +2753,18 @@ textarea:focus-visible {
     display: none;
   }
 
+  .topbar-mobile-cta {
+    display: inline-flex;
+    min-height: 28px;
+    justify-self: end;
+    gap: 4px;
+    padding-inline: 10px;
+    font-size: 9px;
+  }
+
   .menu-toggle {
     display: flex;
+    justify-self: end;
     width: 36px;
     height: 36px;
   }
@@ -2981,10 +2996,10 @@ textarea:focus-visible {
   }
 
   .topbar-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px;
     min-height: 50px;
-    padding: 4px 8px 4px 10px;
+    padding: 4px 6px 4px 10px;
   }
 
   .brand-lockup {
@@ -3002,6 +3017,12 @@ textarea:focus-visible {
 
   .topbar-cta {
     display: none;
+  }
+
+  .topbar-mobile-cta {
+    min-height: 27px;
+    padding-inline: 8px;
+    font-size: 8px;
   }
 
   .menu-toggle {
