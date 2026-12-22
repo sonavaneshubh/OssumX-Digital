@@ -185,6 +185,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [serviceRequired, setServiceRequired] = useState("");
   const [notice, setNotice] = useState("");
@@ -220,7 +221,20 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    const updateHeader = () => setHeaderScrolled(window.scrollY > 18);
+    let lastScrollY = window.scrollY;
+    const updateHeader = () => {
+      const currentY = window.scrollY;
+      setHeaderScrolled(currentY > 18);
+      if (menuOpen || currentY <= 80) {
+        setHeaderHidden(false);
+      } else if (currentY > lastScrollY) {
+        setHeaderHidden(true);
+      } else if (currentY < lastScrollY) {
+        setHeaderHidden(false);
+      }
+      lastScrollY = currentY;
+    };
+    setHeaderHidden(false);
     const sections = navItems
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((section): section is HTMLElement => Boolean(section));
@@ -242,7 +256,7 @@ function Index() {
       sectionObserver.disconnect();
       window.removeEventListener("scroll", updateHeader);
     };
-  }, []);
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -306,7 +320,9 @@ function Index() {
 
   return (
     <div className="site-shell">
-      <header className={`topbar${headerScrolled ? " is-scrolled" : ""}`}>
+      <header
+        className={`topbar${headerScrolled ? " is-scrolled" : ""}${headerHidden ? " is-hidden" : ""}`}
+      >
         <div className="topbar-inner">
           <a className="brand-lockup" href="#home" aria-label="OSSUMX DIGITAL home">
             <picture>

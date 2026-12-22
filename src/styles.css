@@ -154,6 +154,15 @@ textarea:focus-visible {
   background: color-mix(in oklab, white 42%, transparent);
   box-shadow: 0 12px 40px -28px color-mix(in oklab, var(--navy) 30%, transparent);
   backdrop-filter: blur(18px);
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+}
+
+.topbar.is-hidden {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
 }
 
 .topbar.is-scrolled {
