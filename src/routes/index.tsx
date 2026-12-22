@@ -354,12 +354,26 @@ function Index() {
         <span className="hero-orb hero-orb-two" />
         <span className="hero-orb hero-orb-three" />
         <span className="hero-orb hero-orb-four" />
+        <span className="hero-orb hero-orb-five" />
+        <span className="hero-orb hero-orb-six" />
         <span className="hero-spark hero-spark-one" />
         <span className="hero-spark hero-spark-two" />
         <span className="hero-spark hero-spark-three" />
         <span className="hero-spark hero-spark-four" />
         <span className="hero-spark hero-spark-five" />
         <span className="hero-spark hero-spark-six" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-one" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-two" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-three" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-four" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-five" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-six" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-seven" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-eight" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-nine" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-ten" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-eleven" />
+        <span className="hero-spark hero-spark-mobile hero-spark-m-twelve" />
       </div>
 
       <div className="site-shell">
@@ -399,9 +413,6 @@ function Index() {
 
             <a className="button button-primary topbar-cta" href="#contact">
               Start a Project <ArrowUpRight aria-hidden="true" size={14} />
-            </a>
-            <a className="button button-primary topbar-mobile-cta" href="#contact">
-              Get a Project
             </a>
             <button
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
