@@ -2479,9 +2479,14 @@ textarea:focus-visible {
     padding: 4px 12px;
   }
 
+  .brand-lockup {
+    order: 2;
+    justify-self: end;
+  }
+
   .brand-mark {
-    width: 110px;
-    height: 36px;
+    width: 84px;
+    height: 28px;
   }
 
   .topbar-cta {
@@ -2489,7 +2494,9 @@ textarea:focus-visible {
   }
 
   .menu-toggle {
+    order: 1;
     display: flex;
+    justify-self: start;
     width: 36px;
     height: 36px;
   }
@@ -2763,11 +2770,13 @@ textarea:focus-visible {
   }
 
   .brand-lockup {
+    order: 2;
+    justify-self: end;
     gap: 0;
   }
 
   .brand-mark {
-    width: clamp(96px, 30vw, 120px);
+    width: clamp(72px, 23vw, 92px);
     height: auto;
     object-fit: contain;
     mix-blend-mode: normal;
@@ -2778,6 +2787,8 @@ textarea:focus-visible {
   }
 
   .menu-toggle {
+    order: 1;
+    justify-self: start;
     width: 38px;
     height: 38px;
     border-radius: 12px;
