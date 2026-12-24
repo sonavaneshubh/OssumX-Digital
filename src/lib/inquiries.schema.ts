@@ -15,6 +15,7 @@ export const inquirySubmissionSchema = z.object({
   company: z.string().trim().max(150).optional(),
   serviceRequired: z.enum(inquiryServiceOptions),
   projectDetails: z.string().trim().min(10).max(3000),
+  website: z.string().max(0).optional(),
 });
 
 export type InquirySubmission = z.infer<typeof inquirySubmissionSchema>;

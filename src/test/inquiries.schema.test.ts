@@ -40,4 +40,16 @@ describe("project inquiry validation", () => {
 
     expect(result.success).toBe(false);
   });
+
+  it("rejects submissions with a filled honeypot field", () => {
+    const result = inquirySubmissionSchema.safeParse({
+      name: "Morgan Lee",
+      email: "morgan@example.com",
+      serviceRequired: "Web Development",
+      projectDetails: "We need a new business website.",
+      website: "https://spam.example",
+    });
+
+    expect(result.success).toBe(false);
+  });
 });
