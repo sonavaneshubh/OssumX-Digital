@@ -1,15 +1,13 @@
 export function BrandMark({ priority = false }: { priority?: boolean }) {
   return (
     <picture>
-      <source media="(max-width: 560px)" srcSet="/logo-mobile.webp" type="image/webp" />
-      <source media="(max-width: 560px)" srcSet="/logo-mobile.png" type="image/png" />
-      <source srcSet="/logo.webp" type="image/webp" />
+      <source srcSet="/logo-mobile.webp" type="image/webp" />
       <img
         className="brand-mark"
-        src="/logo.png"
+        src="/logo-mobile.png"
         alt=""
-        width="160"
-        height="52"
+        width="1650"
+        height="460"
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
       />

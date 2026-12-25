@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { brand, heroWords, navItems, type ProjectData } from "@/data/site";
 import { AboutProcess } from "@/components/site/AboutProcess";
-import { Capabilities } from "@/components/site/Capabilities";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -92,7 +91,15 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    const updateHeader = () => setHeaderScrolled(window.scrollY > 18);
+    let ticking = false;
+    const updateHeader = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        setHeaderScrolled(window.scrollY > 12);
+        ticking = false;
+      });
+    };
     const sections = navItems
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((section): section is HTMLElement => Boolean(section));
@@ -117,14 +124,47 @@ function Index() {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    if (reducedMotion) return;
+    const finePointer = window.matchMedia("(pointer: fine)");
+    if (!finePointer.matches) return;
+
+    const root = document.documentElement;
+    let frame = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    const apply = () => {
+      frame = 0;
+      root.style.setProperty("--hero-x", targetX.toFixed(3));
+      root.style.setProperty("--hero-y", targetY.toFixed(3));
     };
-    document.querySelector<HTMLAnchorElement>(".main-nav a")?.focus();
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [menuOpen]);
+
+    const onMove = (event: PointerEvent) => {
+      const nx = event.clientX / window.innerWidth - 0.5;
+      const ny = event.clientY / window.innerHeight - 0.5;
+      targetX = nx * 2;
+      targetY = ny * 2;
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    };
+
+    const reset = () => {
+      targetX = 0;
+      targetY = 0;
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerleave", reset);
+      window.removeEventListener("blur", reset);
+      if (frame) window.cancelAnimationFrame(frame);
+      root.style.setProperty("--hero-x", "0");
+      root.style.setProperty("--hero-y", "0");
+    };
+  }, [reducedMotion]);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
@@ -181,7 +221,6 @@ function Index() {
 
         <main id="main-content">
           <Hero wordIndex={heroWordIndex} reducedMotion={reducedMotion} />
-          <Capabilities />
           <Services />
           <Work onSelectProject={setSelectedProject} />
           <AboutProcess />

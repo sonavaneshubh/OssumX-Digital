@@ -1,5 +1,5 @@
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { heroWords } from "@/data/site";
+import { capabilityItems, heroWords } from "@/data/site";
 
 interface HeroProps {
   wordIndex: number;
@@ -42,12 +42,24 @@ export function Hero({ wordIndex, reducedMotion }: HeroProps) {
           </a>
         </div>
 
-        <div className="hero-principles reveal" aria-label="How we work">
-          <span>Built to order</span>
-          <span aria-hidden="true">·</span>
-          <span>Design &amp; engineering together</span>
-          <span aria-hidden="true">·</span>
-          <span>Honest, measurable delivery</span>
+        <div className="hero-services-wrap">
+          <span className="hero-services-label" aria-hidden="true">
+            WHAT WE DO
+          </span>
+          <div className="hero-services-marquee" aria-label="What we do">
+            <div className="hero-services-track">
+              <ul className="hero-services">
+                {capabilityItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <ul className="hero-services" aria-hidden="true">
+                {capabilityItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
